@@ -5,13 +5,38 @@ def formater_tall(tall):
 
 
 forrige_svar = None
-
+historikk = []
 while True:
-    operasjon = input("Velg operasjon (+, -, *, /, **, %), eller skriv 'exit' for å avslutte: ")
-    if operasjon == "exit":
+    print("\nMeny:")
+    print("1. Gjør en utregning")
+    print("2. Vis historikk")
+    print("3. Tøm historikk")
+    print("4. Avslutt")
+    menyvalg = input("Velg et menypunkt: ").lower()
+
+    if menyvalg == "4" or menyvalg == "exit":
         print("Avslutter programmet.")
         break
 
+    if menyvalg == "2":
+        if historikk:
+            print("Historikk:")
+            for nummer, utregning in enumerate(historikk, start=1):
+                print(f"{nummer}. {utregning}")
+        else:
+            print("Historikken er tom.")
+        continue
+
+    if menyvalg == "3":
+        historikk.clear()
+        print("Historikken er tømt.")
+        continue
+
+    if menyvalg != "1":
+        print("Ugyldig menypunkt.")
+        continue
+
+    operasjon = input("Velg operasjon (+, -, *, /, **, %): ")
     try:
         if forrige_svar is not None:
             tall1_valg = input(
@@ -54,14 +79,15 @@ while True:
         continue
 
     if operasjon == "%":
-        print(f"{formater_tall(tall1)} prosent av {formater_tall(tall2)} = {formater_tall(resultat)}")
+        utregning = (
+            f"{formater_tall(tall1)} prosent av {formater_tall(tall2)} "
+            f"= {formater_tall(resultat)}"
+        )
     else:
-        print(
+        utregning = (
             f"{formater_tall(tall1)} {operasjon} {formater_tall(tall2)} "
             f"= {formater_tall(resultat)}"
         )
-    exit_valg = input("Vil du avslutte programmet? (ja/nei): ").lower()
-    if exit_valg == "ja":
-        print("Avslutter programmet.")
-        break
+    print(utregning)
+    historikk.append(utregning)
     forrige_svar = resultat
